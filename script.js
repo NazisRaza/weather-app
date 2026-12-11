@@ -79,6 +79,26 @@ function placeLabel(p) {
 }
 
 
+async function getPlaceName(lat, lon) {
+  try {
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?${new URLSearchParams({
+      latitude: lat,
+      longitude: lon,
+      localityLanguage: "en",
+    })}`;
+    const d = await getJson(url);
+    return {
+      name: d.locality || d.city || d.principalSubdivision || "Your location",
+      admin1: d.principalSubdivision,
+      country: d.countryName,
+    };
+  } catch {
+    // if the name lookup fails, weather should still work
+    return { name: "Your location" };
+  }
+}
+
+
 function getRecent() {
   try {
     return JSON.parse(localStorage.getItem("recentPlaces")) || [];
@@ -285,12 +305,12 @@ locBtn.addEventListener("click", () => {
   setMessage("Getting your location...");
 
   navigator.geolocation.getCurrentPosition(
-    (pos) =>
-      loadWeather({
-        name: "Your location",
-        latitude: pos.coords.latitude,
-        longitude: pos.coords.longitude,
-      }),
+    async (pos) => {
+      const { latitude, longitude } = pos.coords;
+      setMessage("Finding your place name...");
+      const info = await getPlaceName(latitude, longitude);
+      loadWeather({ ...info, latitude, longitude });
+    },
     (err) => {
       if (err.code === 1) {
         setMessage(
