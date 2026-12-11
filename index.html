@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="rain" class="rain"></div>
+    <main class="app">
+    <h1>Weather App</h1>
+
+    <form id="searchForm" class="search">
+      <input id="cityInput" placeholder="Search city (e.g. Rajkot)" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="row">
+      <button id="locBtn" class="secondary">📍 Use my location</button>
+      <button id="unitBtn" class="secondary">Switch to °F</button>
+    </div>
+
+    <div id="recent" class="recent"></div>
+    <p id="message" class="message"></p>
+    <div id="choices" class="choices"></div>
+
+    <section id="weather" class="weather hidden">
+      <h2 id="placeName"></h2>
+      <div class="current">
+        <div id="icon" class="icon"></div>
+        <div>
+          <div id="temp" class="temp"></div>
+          <div id="desc" class="desc"></div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div><span>Feels like</span><b id="feels"></b></div>
+        <div><span>Humidity</span><b id="humidity"></b></div>
+        <div><span>Wind</span><b id="wind"></b></div>
+      </div>
+
+      <div class="sun">
+        <div>🌅 Sunrise<b id="sunrise"></b></div>
+        <div>🌇 Sunset<b id="sunset"></b></div>
+      </div>
+
+      <h3>Next 12 hours</h3>
+      <div id="hourly" class="hourly"></div>
+
+      <h3>5-day forecast</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
