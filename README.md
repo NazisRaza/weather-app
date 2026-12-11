@@ -2,7 +2,7 @@
 
 A weather app built with HTML, CSS and JavaScript.
 
-**Live demo:** https://NazisRaza.github.io/weather-app/
+**Live demo:** https://nazisraza.github.io/weather-app/
 
 ## Features
 - Search any city in the world
